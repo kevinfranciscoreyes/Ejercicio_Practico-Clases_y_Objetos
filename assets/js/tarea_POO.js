@@ -3,18 +3,18 @@ class Alumno {
   constructor(nombre, edad, carrera) {
     this.nombre = nombre; // String
     this.edad = edad; // Number
-  
+    this.carrera = carrera;
   }
 
   mostrarInfo() {
     // ⚠️ BUG: Este console.log tiene un error y no está mostrando las variables correctamente. ¡Corrígelo!
-    console.log("Nombre: {this.nombre}, Edad: {this.edad}, Carrera: {this.carrera}");
+   console.log(`Nombre: ${this.nombre}, Edad: ${this.edad}, Carrera: ${this.carrera}`);
   }
 }
 
 // TEST: Descomenta las siguientes líneas para probar tu código
-// const alumno1 = new Alumno("María", 22, "Ingeniería en Informática");
-// alumno1.mostrarInfo();
+  const alumnoTest = new Alumno("María", 22, "Ingeniería en Informática"); // Corregido: Alineación al margen
+alumnoTest.mostrarInfo();
 
 class BandaMusical {
   constructor(nombre, genero, integrantes, discos) {
@@ -32,25 +32,28 @@ class BandaMusical {
     console.log("Discos publicados:");
     // TODO: Usa un bucle (for, forEach) o el método .join() para mostrar 
     // cada uno de los discos del array de forma ordenada en la consola.
-    // Tu código aquí
+    console.log(this.discos.join(", "));
   }
 }
 
 // TODO: Instancia un objeto con los datos de tu banda favorita.
 // Recuerda que los discos deben pasar como un Array ['Disco1', 'Disco2'].
 const miBandaFavorita = new BandaMusical(
-  // Completa los argumentos aquí
+  "Guns N' Roses", 
+  "Hard Rock", 
+  7, // O el número correspondiente si se prefiere detallar
+  ["Appetite for Destruction", "Use Your Illusion I", "Use Your Illusion II"]
 );
 
 // TEST: Descomenta estas líneas para verificar
-// miBandaFavorita.mostrarInfo();
-// miBandaFavorita.listarDiscos();
+miBandaFavorita.mostrarInfo();
+miBandaFavorita.listarDiscos();
 
 class Perro {
   constructor(nombre, raza, edad) {
-    this.nombre = nombre;
-    this.raza = raza;
-    this.edad = edad;
+    this.nombre = nombre; // String
+    this.raza = raza;     // String
+    this.edad = edad;     // Number
   }
 
   mostrarInfo() {
@@ -60,17 +63,17 @@ class Perro {
   ladrar() {
     // ⚠️ BUG: Queremos que el perro diga su propio nombre al ladrar (Ej: "¡Guau! Soy Spike"), 
     // pero el siguiente string no está concatenando nada. Arréglalo usando Template Literals.
-    console.log("¡Guau guau! Soy nombre");
+    console.log(`¡Guau guau! Soy ${this.nombre}`);
   }
 }
 
 // TODO: Instancia un objeto de la clase con los datos del famoso "Perro Lipigas"
 // (Raza: Mestizo, Edad: 10) o de tu propia mascota.
-const perroFamoso = "Tu código para instanciar aquí"
+const perroFamoso = new Perro("lipigas","mestizo", 12);
 
 // TEST: Descomenta para probar
-// perroFamoso.mostrarInfo();
-// perroFamoso.ladrar();
+perroFamoso.mostrarInfo();
+perroFamoso.ladrar();
 
 
 
@@ -95,7 +98,7 @@ class Festival {
   // 1. TODO: Método para invitar bandas
   invitarBanda(banda) {
     // Debe recibir un objeto Instancia de 'BandaMusical' y agregarlo a 'this.bandasInvitadas'
-    // Tu código aquí:
+  this.bandasInvitadas = [...this.bandasInvitadas, banda];
   }
 
   // 2. TODO: Método para registrar la entrada de un alumno
@@ -103,7 +106,7 @@ class Festival {
   registrarAsistente(alumno) {
     this.asistentes.push(alumno);
     // ⚠️ BUG: La siguiente línea debería sumar 2 kilos al total, pero tiene un error de operador.
-    this.alimentoRecolectado = 2; 
+    this.alimentoRecolectado += 2; 
   }
 
   // 3. TODO: Método para verificar el éxito del evento
@@ -114,7 +117,13 @@ class Festival {
     // TODO: Estructura un condicional (if/else). 
     // Si el alimento recolectado es mayor o igual a la meta, muestra un mensaje de éxito.
     // Si no, muestra cuánto alimento faltó para cumplirla.
-    // Tu código aquí:
+    if (this.alimentoRecolectado >= this.metaAlimentoKg) {
+    console.log("🎉 ¡Éxito total! Logramos cumplir la meta solidaria para el festival.");
+  } else {
+
+    const faltante = this.metaAlimentoKg - this.alimentoRecolectado;
+    console.log(`No se cumplió la meta. Faltaron ${faltante}kg de alimento por recolectar.`);
+  }
   }
 }
 
@@ -131,9 +140,9 @@ const miBanda = new BandaMusical("Los Prisioneros", "Rock", 3, ["La voz de los '
 const festivalCanino = new Festival("DogRock 2026", 4);
 
 // 3. ¡A correr el evento! (Descomenta estas líneas cuando programes los métodos)
-// festivalCanino.invitarBanda(miBanda);
-// festivalCanino.registrarAsistente(alumno1);
-// festivalCanino.registrarAsistente(alumno2);
+festivalCanino.invitarBanda(miBanda);
+festivalCanino.registrarAsistente(alumno1);
+festivalCanino.registrarAsistente(alumno2);
 
 // 4. Verificación
-// festivalCanino.verificarMeta();
+festivalCanino.verificarMeta();
