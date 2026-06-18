@@ -63,7 +63,7 @@ class Perro {
   ladrar() {
     // ⚠️ BUG: Queremos que el perro diga su propio nombre al ladrar (Ej: "¡Guau! Soy Spike"), 
     // pero el siguiente string no está concatenando nada. Arréglalo usando Template Literals.
-    console.log(`¡Guau guau! Soy ${this.nombre}`);
+    console.log(`¡Guau guau! Soy perro de ${this.nombre}`);
   }
 }
 
